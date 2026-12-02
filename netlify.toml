@@ -1,0 +1,4 @@
+# Netlify settings. While the full site is being finished, starwovendesigns.com shows the
+# coming-soon page. To launch the full Brand Hub, change "coming-soon" to "site" below.
+[build]
+  publish = "coming-soon"

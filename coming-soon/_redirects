@@ -1,0 +1,4 @@
+# Short link to the Etsy shop
+/etsy     https://www.etsy.com/shop/StarWovenDesignsCo   302
+# Every other path shows the coming-soon page
+/*        /index.html   200
