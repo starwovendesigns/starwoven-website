@@ -89,6 +89,14 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background
 .nav-links a:hover{color:var(--ink)}
 .nav-links a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--lav);text-decoration-thickness:3px;text-underline-offset:7px}
 .nav{flex-wrap:wrap}
+/* Light/dark switch */
+.nav-end{display:flex;align-items:center;gap:.6rem}
+.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s}
+.theme-btn:hover{border-color:var(--lav);transform:rotate(-12deg)}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn .i-sun{display:none}
+:root[data-theme="dark"] .theme-btn .i-sun{display:block}
+:root[data-theme="dark"] .theme-btn .i-moon{display:none}
 @media (max-width:760px){.nav{row-gap:0}.nav-links{order:3;width:100%;gap:1.1rem;overflow-x:auto;padding-bottom:.7rem;scrollbar-width:none}.nav-links a{white-space:nowrap;font-size:.95rem}}
 
 /* Hero */
@@ -254,7 +262,11 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
 </style>
 </head>
 <body>
-<script>if (location.pathname.startsWith("/preview")) document.documentElement.classList.add("is-preview");</script>
+<script>
+(function(){ var t; try { t = localStorage.getItem("sw-theme"); } catch(e){}
+  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t); })();
+if (location.pathname.startsWith("/preview")) document.documentElement.classList.add("is-preview");</script>
 
 <!-- Shared SVG patterns for placeholder product art -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -300,7 +312,13 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
       <li><a href="#about">About</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn btn-glow btn-sm" href="#custom">Request a custom</a>
+    <div class="nav-end">
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <a class="btn btn-glow btn-sm" href="#custom">Request a custom</a>
+    </div>
   </div>
 </header>
 
@@ -786,6 +804,19 @@ $("#socials").innerHTML = CONFIG.socials.map(s => s.url
   ? `<a class="btn btn-ghost btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener">${s.name}</a>`
   : `<span class="btn btn-ghost btn-sm" aria-disabled="true" title="Coming soon">${s.name}</span>`).join("");
 $("#foot-email").textContent = CONFIG.email;
+
+/* ---------- Light / dark switch ---------- */
+(function(){
+  const btn = $("#theme-btn"), root = document.documentElement;
+  const label = () => { const next = root.dataset.theme === "dark" ? "light" : "dark";
+    btn.setAttribute("aria-label", `Switch to ${next} mode`); btn.title = `Switch to ${next} mode`; };
+  label();
+  btn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("sw-theme", root.dataset.theme); } catch(e){}
+    label();
+  });
+})();
 
 /* ---------- Build-your-own teaser ---------- */
 const BUILD_COLORS = ["#C3AEFF","#F6A9D6","#9FE6E2","#FFCDB2","#FFF4C9","#B6F2A0","#7fb3ff","#2b2250"];
