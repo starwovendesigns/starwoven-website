@@ -14,9 +14,10 @@
 <style>
 /* Layout: opal-mist hero with a stitched-constellation canvas, then calm pearl sections; one iridescent accent used for actions only. */
 :root{
-  --bg:#F7F3FC; --bg-2:#EFE7FA; --surface:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
-  --ink:#2B2250; --ink-soft:#5E5685; --line:#DDD2F1; --accent-text:#7C47B8;
-  --pink:#F6A9D6; --lav:#C3AEFF; --teal:#9FE6E2; --peach:#FFCDB2; --moon:#FFF4C9;
+  /* Light mode: lavender-tinted base with deeper pastels, so color carries the page */
+  --bg:#ECE2F7; --bg-2:#E0D1F2; --surface:rgba(255,255,255,.66); --surface-solid:#FBF8FF;
+  --ink:#2B2250; --ink-soft:#544B7C; --line:#CDBCE8; --accent-text:#7240AE;
+  --pink:#EE8DC6; --lav:#AC92F4; --teal:#72D3CD; --peach:#FDB896; --moon:#FFEDB0;
   --btn-ink:#1E173D; --star:rgba(108,84,170,.55); --stitch:rgba(124,71,184,.35);
   --ok:#2E8C6A; --warn:#A35A12; --bad:#B23A5A;
   --shadow:0 10px 30px -12px rgba(76,52,140,.25);
@@ -27,12 +28,14 @@
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#141026; --bg-2:#1B1535; --surface:rgba(36,29,66,.72); --surface-solid:#211A3D;
+  --pink:#F6A9D6; --lav:#C3AEFF; --teal:#9FE6E2; --peach:#FFCDB2; --moon:#FFF4C9;
   --ink:#F1ECFF; --ink-soft:#B9B0D9; --line:#3A3166; --accent-text:#D8C6FF;
   --star:rgba(240,234,255,.8); --stitch:rgba(199,174,255,.38);
   --ok:#7FE0B8; --warn:#FFC98A; --bad:#FF9DB8;
   --shadow:0 12px 34px -14px rgba(0,0,0,.6); color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#141026; --bg-2:#1B1535; --surface:rgba(36,29,66,.72); --surface-solid:#211A3D;
+  --pink:#F6A9D6; --lav:#C3AEFF; --teal:#9FE6E2; --peach:#FFCDB2; --moon:#FFF4C9;
   --ink:#F1ECFF; --ink-soft:#B9B0D9; --line:#3A3166; --accent-text:#D8C6FF;
   --star:rgba(240,234,255,.8); --stitch:rgba(199,174,255,.38);
   --ok:#7FE0B8; --warn:#FFC98A; --bad:#FF9DB8;
