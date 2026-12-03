@@ -1,4 +1,14 @@
-# Netlify settings. While the full site is being finished, starwovendesigns.com shows the
-# coming-soon page. To launch the full Brand Hub, change "coming-soon" to "site" below.
+# Netlify settings.
+# starwovendesigns.com shows the coming-soon page, and starwovendesigns.com/preview shows the
+# full Brand Hub so it can be checked on the real domain before launch.
+# To launch the full Brand Hub: set publish = "site" and delete the command line and the
+# [[headers]] block below.
 [build]
-  publish = "coming-soon"
+  command = "rm -rf dist && cp -R coming-soon dist && mkdir dist/preview && cp site/index.html site/favicon.svg site/apple-touch-icon.png dist/preview/"
+  publish = "dist"
+
+# Keep the preview out of search results.
+[[headers]]
+  for = "/preview/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

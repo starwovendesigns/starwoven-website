@@ -1,4 +1,6 @@
 # Short link to the Etsy shop
 /etsy     https://www.etsy.com/shop/StarWovenDesignsCo   302
+# Preview of the full Brand Hub (built into /preview by netlify.toml)
+/preview/*  /preview/index.html   200
 # Every other path shows the coming-soon page
 /*        /index.html   200

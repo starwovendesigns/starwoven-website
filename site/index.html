@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StarWoven Designs</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="StarWoven Designs: handmade wearable art, decor and things that glow, made for the rave fam. Shop ready-to-ship on Etsy and Shopify or request a custom piece.">
+<meta name="description" content="StarWoven Designs: handmade crochet, tie-dye, wearable art, decor and things that glow, made for the rave fam. Shop ready-to-ship on Etsy and Shopify or request a custom piece.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,9 +14,10 @@
 <style>
 /* Layout: opal-mist hero with a stitched-constellation canvas, then calm pearl sections; one iridescent accent used for actions only. */
 :root{
-  --bg:#F7F3FC; --bg-2:#EFE7FA; --surface:rgba(255,255,255,.78); --surface-solid:#FFFFFF;
-  --ink:#2B2250; --ink-soft:#5E5685; --line:#DDD2F1; --accent-text:#7C47B8;
-  --pink:#F6A9D6; --lav:#C3AEFF; --teal:#9FE6E2; --peach:#FFCDB2; --moon:#FFF4C9;
+  /* Light mode: lavender-tinted base with deeper pastels, so color carries the page */
+  --bg:#ECE2F7; --bg-2:#E0D1F2; --surface:rgba(255,255,255,.66); --surface-solid:#FBF8FF;
+  --ink:#2B2250; --ink-soft:#544B7C; --line:#CDBCE8; --accent-text:#7240AE;
+  --pink:#EE8DC6; --lav:#AC92F4; --teal:#72D3CD; --peach:#FDB896; --moon:#FFEDB0;
   --btn-ink:#1E173D; --star:rgba(108,84,170,.55); --stitch:rgba(124,71,184,.35);
   --ok:#2E8C6A; --warn:#A35A12; --bad:#B23A5A;
   --shadow:0 10px 30px -12px rgba(76,52,140,.25);
@@ -27,12 +28,14 @@
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
   --bg:#141026; --bg-2:#1B1535; --surface:rgba(36,29,66,.72); --surface-solid:#211A3D;
+  --pink:#F6A9D6; --lav:#C3AEFF; --teal:#9FE6E2; --peach:#FFCDB2; --moon:#FFF4C9;
   --ink:#F1ECFF; --ink-soft:#B9B0D9; --line:#3A3166; --accent-text:#D8C6FF;
   --star:rgba(240,234,255,.8); --stitch:rgba(199,174,255,.38);
   --ok:#7FE0B8; --warn:#FFC98A; --bad:#FF9DB8;
   --shadow:0 12px 34px -14px rgba(0,0,0,.6); color-scheme:dark }}
 :root[data-theme="dark"]{
   --bg:#141026; --bg-2:#1B1535; --surface:rgba(36,29,66,.72); --surface-solid:#211A3D;
+  --pink:#F6A9D6; --lav:#C3AEFF; --teal:#9FE6E2; --peach:#FFCDB2; --moon:#FFF4C9;
   --ink:#F1ECFF; --ink-soft:#B9B0D9; --line:#3A3166; --accent-text:#D8C6FF;
   --star:rgba(240,234,255,.8); --stitch:rgba(199,174,255,.38);
   --ok:#7FE0B8; --warn:#FFC98A; --bad:#FF9DB8;
@@ -67,6 +70,12 @@ section{padding-block:clamp(3.5rem,8vw,6rem)}
 
 /* Header */
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+/* Preview bar: shown only on /preview, so visitors know the site isn't open yet */
+.preview-bar{display:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.22) 0 14px,transparent 14px 28px),linear-gradient(100deg,#F6A9D6,#C3AEFF 50%,#9FE6E2);color:#1E173D;text-align:center;padding:.65rem 1rem;font:600 .95rem/1.35 var(--f-body);border-bottom:2px solid #8F7AC8}
+.preview-bar a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.preview-bar b{font:800 1.05rem/1 var(--f-display);letter-spacing:.06em;margin-right:.5rem}
+.is-preview .preview-bar{display:block}
+.is-preview .estimate{top:150px}
 header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:66px}
 .logo{display:flex;align-items:center;gap:.55rem;text-decoration:none;color:var(--ink);font:800 1.05rem/1 var(--f-display);letter-spacing:-.01em}
@@ -83,6 +92,14 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background
 .nav-links a:hover{color:var(--ink)}
 .nav-links a[aria-current="page"]{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--lav);text-decoration-thickness:3px;text-underline-offset:7px}
 .nav{flex-wrap:wrap}
+/* Light/dark switch */
+.nav-end{display:flex;align-items:center;gap:.6rem}
+.theme-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .2s}
+.theme-btn:hover{border-color:var(--lav);transform:rotate(-12deg)}
+.theme-btn svg{width:20px;height:20px}
+.theme-btn .i-sun{display:none}
+:root[data-theme="dark"] .theme-btn .i-sun{display:block}
+:root[data-theme="dark"] .theme-btn .i-moon{display:none}
 @media (max-width:760px){.nav{row-gap:0}.nav-links{order:3;width:100%;gap:1.1rem;overflow-x:auto;padding-bottom:.7rem;scrollbar-width:none}.nav-links a{white-space:nowrap;font-size:.95rem}}
 
 /* Hero */
@@ -116,6 +133,8 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* Home favorites: one per line (crochet, hats, tie-dye, lamps), four across on wide screens */
+@media (min-width:981px){#grid-home{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}}
 .card{display:flex;flex-direction:column;background:var(--surface-solid);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
 .card-art{aspect-ratio:5/4;max-width:100%;display:grid;place-items:center;position:relative;background:
   radial-gradient(80% 80% at 20% 10%,color-mix(in srgb,var(--pink) 55%,transparent),transparent 70%),
@@ -246,6 +265,11 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
 </style>
 </head>
 <body>
+<script>
+(function(){ var t; try { t = localStorage.getItem("sw-theme"); } catch(e){}
+  if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", t); })();
+if (location.pathname.startsWith("/preview")) document.documentElement.classList.add("is-preview");</script>
 
 <!-- Shared SVG patterns for placeholder product art -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -260,6 +284,12 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
       <rect width="10" height="8" fill="var(--teal)"/>
       <path d="M0 8 L5 1 L10 8" fill="none" stroke="var(--lav)" stroke-width="2"/>
     </pattern>
+    <radialGradient id="tiedye" cx=".42" cy=".38" r=".22" spreadMethod="repeat">
+      <stop offset="0" stop-color="var(--pink)"/>
+      <stop offset=".33" stop-color="var(--lav)"/>
+      <stop offset=".66" stop-color="var(--teal)"/>
+      <stop offset="1" stop-color="var(--pink)"/>
+    </radialGradient>
     <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="var(--teal)" stop-opacity=".9"/>
       <stop offset="1" stop-color="var(--teal)" stop-opacity="0"/>
@@ -273,6 +303,7 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
 </svg>
 
 <header class="top">
+  <div class="preview-bar" role="note"><b>PREVIEW</b>You've drifted in before liftoff. Nothing's for sale yet: forms won't reach our ship, and pieces and prices are just a glimpse. When we open, new pieces land first on our <a href="https://www.etsy.com/shop/StarWovenDesignsCo" target="_blank" rel="noopener">Etsy shop</a>. Save and follow us there to catch the first transmission.</div>
   <div class="wrap nav">
     <a class="logo" href="#home" aria-label="StarWoven Designs home">
       <svg class="logo-svg" viewBox="-62 -1646 5256 2392" role="img" aria-hidden="true"><defs><linearGradient id="logoBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FE6E2" stop-opacity=".85"/><stop offset="1" stop-color="#9FE6E2" stop-opacity=".15"/></linearGradient></defs><path d="M2381 -1337 L2632 -1337 L2899 -665 L2114 -665 Z" fill="url(#logoBeam)"/><g transform="scale(1 -1)"><path d="M78 527Q78 624 127.0 667.0Q176 710 286 710Q363 710 410.0 670.0Q457 630 478 548L385 478H336L444 559Q423 626 383.5 653.0Q344 680 286 680Q246 680 218.5 675.0Q191 670 163.5 655.5Q136 641 122.0 609.0Q108 577 108 527Q108 483 148.5 449.0Q189 415 247.0 391.0Q305 367 363.5 342.0Q422 317 462.5 278.0Q503 239 503 188Q503 88 453.5 39.0Q404 -10 284 -10Q186 -10 130.0 29.5Q74 69 53 152L81 164Q101 83 149.5 51.5Q198 20 284 20Q380 20 426.5 57.0Q473 94 473 188Q473 232 432.5 266.0Q392 300 333.5 324.0Q275 348 217.0 373.0Q159 398 118.5 437.0Q78 476 78 527Z M1031 580V550H821V0H791V550H581V580Z M1199 30H1525L1320 513L1102 0H1070L1320 590L1570 0H1199Z M1928 291 2064 0H2031L1891 300Q1893 301 1908.5 308.5Q1924 316 1930.0 319.5Q1936 323 1950.0 332.0Q1964 341 1971.0 349.5Q1978 358 1986.5 369.5Q1995 381 1999.0 395.5Q2003 410 2003 427Q2003 490 1943.0 520.0Q1883 550 1794 550H1714V0H1684V580H1794Q1912 580 1972.5 539.0Q2033 498 2033 427Q2033 381 2002.0 345.5Q1971 310 1928 291Z M2222 670V700H2891L2636 -1L2506 355L2377 -1L2122 700H2154L2377 87L2506 443L2636 87L2848 670Z M3295.0 549.5Q3261 560 3211.0 560.0Q3161 560 3127.0 549.5Q3093 539 3064.5 510.5Q3036 482 3022.0 427.5Q3008 373 3008.0 290.0Q3008 207 3022.0 152.5Q3036 98 3064.5 69.5Q3093 41 3127.0 30.5Q3161 20 3211.0 20.0Q3261 20 3295.0 30.5Q3329 41 3357.5 69.5Q3386 98 3400.0 152.5Q3414 207 3414.0 290.0Q3414 373 3400.0 427.5Q3386 482 3357.5 510.5Q3329 539 3295.0 549.5ZM3390.0 61.0Q3336 -10 3211.0 -10.0Q3086 -10 3032.0 61.0Q2978 132 2978.0 290.0Q2978 448 3032.0 519.0Q3086 590 3211.0 590.0Q3336 590 3390.0 519.0Q3444 448 3444.0 290.0Q3444 132 3390.0 61.0Z M4032 580 3782 -10 3532 580H3564L3782 67L4000 580Z M4533 59Q4478 -10 4353.0 -10.0Q4228 -10 4174.0 61.0Q4120 132 4120.0 290.0Q4120 448 4174.0 519.0Q4228 590 4353 590Q4498 590 4550 495L4305 290H4258L4511 501Q4467 560 4353 560Q4303 560 4269.0 549.5Q4235 539 4206.5 510.5Q4178 482 4164.0 427.5Q4150 373 4150.0 290.0Q4150 207 4164.0 152.5Q4178 98 4206.5 69.5Q4235 41 4269.0 30.5Q4303 20 4353 20Q4467 20 4511 79Z M4693 0V580H4723L5049 55V580H5079V0H5049L4723 526V0Z" class="lg-name" stroke-width="35.0" stroke-linejoin="round" paint-order="stroke fill"/><path d="M1443.158620689655 -626.8413793103448V-314.703448275862H1530.3862068965514Q1561.1724137931033 -314.703448275862 1583.8344827586204 -326.4620689655172Q1606.4965517241376 -338.22068965517235 1619.1103448275858 -359.5999999999999Q1631.7241379310342 -380.9793103448275 1631.7241379310342 -410.05517241379306V-531.0620689655173Q1631.7241379310342 -559.7103448275861 1619.1103448275858 -581.5172413793102Q1606.4965517241376 -603.3241379310344 1583.8344827586204 -615.0827586206897Q1561.1724137931033 -626.8413793103448 1530.3862068965514 -626.8413793103448ZM1489.3379310344824 -584.9379310344827H1530.3862068965514Q1556.0413793103446 -584.9379310344827 1570.7931034482756 -570.6137931034482Q1585.5448275862066 -556.2896551724137 1585.5448275862066 -531.0620689655173V-410.05517241379306Q1585.5448275862066 -385.25517241379305 1570.7931034482756 -370.9310344827586Q1556.0413793103446 -356.6068965517241 1530.3862068965514 -356.6068965517241H1489.3379310344824Z M1789.9310344827584 -626.8413793103448V-314.703448275862H1973.365517241379V-355.751724137931H1835.255172413793V-444.2620689655172H1958.3999999999996V-484.88275862068963H1835.255172413793V-585.7931034482758H1973.365517241379V-626.8413793103448Z M2221.365517241379 -631.1172413793103Q2189.7241379310344 -631.1172413793103 2167.062068965517 -620.6413793103447Q2144.4 -610.1655172413792 2132.0 -590.7103448275861Q2119.6 -571.255172413793 2119.6 -544.3172413793103H2165.351724137931Q2165.351724137931 -565.6965517241379 2180.31724137931 -577.8827586206896Q2195.2827586206895 -590.0689655172414 2221.793103448276 -590.0689655172414Q2246.593103448276 -590.0689655172414 2260.703448275862 -578.096551724138Q2274.813793103448 -566.1241379310344 2274.813793103448 -545.1724137931034Q2274.813793103448 -527.6413793103447 2265.193103448276 -514.8137931034482Q2255.5724137931034 -501.98620689655166 2237.613793103448 -497.2827586206896L2198.2758620689656 -485.7379310344827Q2164.0689655172414 -475.90344827586205 2145.4689655172415 -452.17241379310343Q2126.868965517241 -428.4413793103448 2126.868965517241 -395.5172413793103Q2126.868965517241 -369.8620689655172 2138.4137931034484 -350.6206896551724Q2149.958620689655 -331.37931034482756 2171.3379310344826 -320.6896551724137Q2192.7172413793105 -309.99999999999994 2221.793103448276 -309.99999999999994Q2264.551724137931 -309.99999999999994 2290.4206896551723 -333.0896551724137Q2316.289655172414 -356.1793103448275 2316.7172413793105 -395.08965517241376H2270.537931034483Q2270.537931034483 -374.56551724137927 2257.496551724138 -362.8068965517241Q2244.455172413793 -351.0482758620689 2220.9379310344825 -351.0482758620689Q2198.2758620689656 -351.0482758620689 2185.448275862069 -361.951724137931Q2172.6206896551726 -372.85517241379307 2172.6206896551726 -392.52413793103443Q2172.6206896551726 -410.05517241379306 2182.241379310345 -422.88275862068963Q2191.862068965517 -435.71034482758614 2209.8206896551724 -440.8413793103448L2249.5862068965516 -452.81379310344823Q2283.793103448276 -462.22068965517235 2302.1793103448276 -486.16551724137923Q2320.5655172413794 -510.1103448275862 2320.5655172413794 -543.4620689655172Q2320.5655172413794 -569.5448275862069 2308.1655172413793 -589.4275862068965Q2295.7655172413793 -609.3103448275862 2273.5310344827585 -620.2137931034482Q2251.2965517241378 -631.1172413793103 2221.365517241379 -631.1172413793103Z M2475.7793103448275 -626.8413793103448V-585.7931034482758H2538.634482758621V-355.751724137931H2475.7793103448275V-314.703448275862H2648.5241379310346V-355.751724137931H2585.6689655172413V-585.7931034482758H2648.5241379310346V-626.8413793103448Z M2905.9310344827586 -631.1172413793103Q2876.8551724137933 -631.1172413793103 2855.2620689655173 -620.2137931034482Q2833.6689655172413 -609.3103448275862 2821.9103448275864 -588.5724137931034Q2810.151724137931 -567.8344827586207 2810.151724137931 -540.0413793103448V-401.503448275862Q2810.151724137931 -373.2827586206896 2821.9103448275864 -352.7586206896551Q2833.6689655172413 -332.23448275862063 2855.2620689655173 -321.3310344827586Q2876.8551724137933 -310.4275862068965 2905.9310344827586 -310.4275862068965Q2935.006896551724 -310.4275862068965 2956.386206896552 -321.5448275862068Q2977.7655172413793 -332.66206896551716 2989.5241379310346 -352.9724137931034Q3001.2827586206895 -373.2827586206896 3001.2827586206895 -401.503448275862H2955.103448275862Q2955.103448275862 -377.13103448275854 2942.2758620689656 -364.303448275862Q2929.448275862069 -351.47586206896545 2905.9310344827586 -351.47586206896545Q2882.4137931034484 -351.47586206896545 2869.3724137931035 -364.303448275862Q2856.3310344827587 -377.13103448275854 2856.3310344827587 -401.0758620689655V-540.0413793103448Q2856.3310344827587 -563.9862068965517 2869.3724137931035 -577.2413793103449Q2882.4137931034484 -590.4965517241379 2905.9310344827586 -590.4965517241379Q2929.448275862069 -590.4965517241379 2942.2758620689656 -577.2413793103449Q2955.103448275862 -563.9862068965517 2955.103448275862 -540.0413793103448V-504.9793103448275H2896.951724137931V-464.35862068965514H3001.2827586206895V-540.0413793103448Q3001.2827586206895 -567.8344827586207 2989.5241379310346 -588.3586206896551Q2977.7655172413793 -608.8827586206896 2956.386206896552 -620.0Q2935.006896551724 -631.1172413793103 2905.9310344827586 -631.1172413793103Z M3152.648275862069 -626.8413793103448V-314.703448275862H3210.8L3301.8758620689655 -574.2482758620689Q3301.0206896551726 -561.8482758620689 3299.737931034483 -544.7448275862068Q3298.455172413793 -527.6413793103447 3297.813793103448 -509.25517241379305Q3297.1724137931033 -490.86896551724135 3297.1724137931033 -475.90344827586205V-314.703448275862H3339.9310344827586V-626.8413793103448H3281.7793103448275L3191.1310344827584 -367.2965517241379Q3191.9862068965517 -378.41379310344826 3193.055172413793 -395.08965517241376Q3194.1241379310345 -411.76551724137926 3194.7655172413793 -429.7241379310344Q3195.406896551724 -447.6827586206896 3195.406896551724 -463.0758620689655V-626.8413793103448Z M3589.6413793103447 -631.1172413793103Q3558.0 -631.1172413793103 3535.3379310344826 -620.6413793103447Q3512.6758620689657 -610.1655172413792 3500.2758620689656 -590.7103448275861Q3487.8758620689655 -571.255172413793 3487.8758620689655 -544.3172413793103H3533.6275862068965Q3533.6275862068965 -565.6965517241379 3548.5931034482755 -577.8827586206896Q3563.558620689655 -590.0689655172414 3590.0689655172414 -590.0689655172414Q3614.8689655172416 -590.0689655172414 3628.9793103448274 -578.096551724138Q3643.0896551724136 -566.1241379310344 3643.0896551724136 -545.1724137931034Q3643.0896551724136 -527.6413793103447 3633.4689655172415 -514.8137931034482Q3623.848275862069 -501.98620689655166 3605.8896551724138 -497.2827586206896L3566.551724137931 -485.7379310344827Q3532.344827586207 -475.90344827586205 3513.744827586207 -452.17241379310343Q3495.1448275862067 -428.4413793103448 3495.1448275862067 -395.5172413793103Q3495.1448275862067 -369.8620689655172 3506.689655172414 -350.6206896551724Q3518.2344827586207 -331.37931034482756 3539.613793103448 -320.6896551724137Q3560.993103448276 -309.99999999999994 3590.0689655172414 -309.99999999999994Q3632.8275862068967 -309.99999999999994 3658.696551724138 -333.0896551724137Q3684.5655172413794 -356.1793103448275 3684.993103448276 -395.08965517241376H3638.8137931034485Q3638.8137931034485 -374.56551724137927 3625.7724137931036 -362.8068965517241Q3612.731034482759 -351.0482758620689 3589.213793103448 -351.0482758620689Q3566.551724137931 -351.0482758620689 3553.7241379310344 -361.951724137931Q3540.896551724138 -372.85517241379307 3540.896551724138 -392.52413793103443Q3540.896551724138 -410.05517241379306 3550.5172413793107 -422.88275862068963Q3560.137931034483 -435.71034482758614 3578.096551724138 -440.8413793103448L3617.862068965517 -452.81379310344823Q3652.0689655172414 -462.22068965517235 3670.455172413793 -486.16551724137923Q3688.841379310345 -510.1103448275862 3688.841379310345 -543.4620689655172Q3688.841379310345 -569.5448275862069 3676.441379310345 -589.4275862068965Q3664.041379310345 -609.3103448275862 3641.806896551724 -620.2137931034482Q3619.5724137931034 -631.1172413793103 3589.6413793103447 -631.1172413793103Z" class="lg-sub"/></g><g transform="translate(2506 -1394) scale(11.415)"><path d="M-16 0 A16 14 0 0 1 16 0 Z" fill="#C3AEFF"/><ellipse cx="0" cy="3" rx="32" ry="8" fill="#F6A9D6"/><circle cx="-18" cy="4" r="2.2" fill="#FFF4C9"/><circle cx="0" cy="6" r="2.2" fill="#FFF4C9"/><circle cx="18" cy="4" r="2.2" fill="#FFF4C9"/></g></svg>
@@ -284,7 +315,13 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
       <li><a href="#about">About</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn btn-glow btn-sm" href="#custom">Request a custom</a>
+    <div class="nav-end">
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <a class="btn btn-glow btn-sm" href="#custom">Request a custom</a>
+    </div>
   </div>
 </header>
 
@@ -393,7 +430,7 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
         <li><b>Quote</b><span>Exact price within 2 business days.</span></li>
         <li><b>Deposit</b><span>50% to reserve your spot and materials.</span></li>
         <li><b>Mockup</b><span>Colors or a 3D render, 2 revision rounds included.</span></li>
-        <li><b>We make it</b><span>Crochet 2–4 wks · 3D 1–3 wks.</span></li>
+        <li><b>We make it</b><span>Crochet 2–4 wks · 3D &amp; tie-dye 1–3 wks.</span></li>
         <li><b>Ship</b><span>Pay the balance, it ships with tracking.</span></li>
       </ol>
 
@@ -508,7 +545,7 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
         <p>We make things for the people who hug strangers at sunrise sets. Welcome aboard.</p>
         <div class="facts">
           <div class="fact"><b>2–4 wks</b><span>Custom crochet turnaround</span></div>
-          <div class="fact"><b>1–3 wks</b><span>Custom lamps &amp; LED</span></div>
+          <div class="fact"><b>1–3 wks</b><span>Custom tie-dye, lamps &amp; LED</span></div>
           <div class="fact"><b>Free US shipping</b><span>On orders $75+</span></div>
           <div class="fact"><b>1–3 days</b><span>Ready-to-ship processing</span></div>
         </div>
@@ -527,15 +564,16 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
         <p class="lede">Turnaround, payments, sizing, shipping and care. Still stuck? Email us and a real human answers.</p>
       </div>
       <div class="faq">
-        <details><summary>How long does a custom order take?</summary><div>Custom crochet takes 2–4 weeks and custom lamps or LED pieces take 1–3 weeks. The clock starts once your deposit is paid and you've approved the mockup, not when you send the request. Festival season (spring and summer) runs toward the longer end.</div></details>
+        <details><summary>How long does a custom order take?</summary><div>Custom crochet takes 2–4 weeks, and custom tie-dye, lamps and LED pieces take 1–3 weeks. The clock starts once your deposit is paid and you've approved the mockup, not when you send the request. Festival season (spring and summer) runs toward the longer end.</div></details>
         <details><summary>Can I get it faster for an event?</summary><div>Often, yes. Rush orders add 35% and depend on what's already in the queue. Tell us your event date in the form and we'll say honestly whether we can make it. We recommend ordering at least 4 weeks before your event.</div></details>
         <details><summary>How do payment and the deposit work?</summary><div>Once you approve your quote, you pay a 50% deposit to reserve your spot and buy materials. The balance is due when your piece is finished, before it ships. The deposit becomes non-refundable once materials are bought or work begins.</div></details>
         <details><summary>Can I make changes after I order?</summary><div>Your quote includes 2 rounds of changes to the mockup (colors, layout or the 3D render). After you approve the mockup and we start making it, the design is locked. Extra revision rounds are available for a small fee.</div></details>
-        <details><summary>What sizes do you make?</summary><div>Crochet wear comes in XS through 3XL+, and hats in S/M or L/XL. Crochet stretches, so if you're between sizes, size down for a snug fit or up for a relaxed one. Custom pieces are final sale, so double-check your size before you order.</div></details>
+        <details><summary>What sizes do you make?</summary><div>Crochet and tie-dye wear come in XS through 3XL+, and hats in S/M or L/XL. Crochet stretches, so if you're between sizes, size down for a snug fit or up for a relaxed one. Custom pieces are final sale, so double-check your size before you order.</div></details>
         <details><summary>Where do you ship?</summary><div>We ship anywhere in the US with USPS Ground Advantage and tracking. Ready-to-ship items leave the studio in 1–3 business days. Shipping is free on orders of $75 or more. We don't ship internationally yet.</div></details>
         <details><summary>Can I return something?</summary><div>Ready-to-ship items can be returned within 14 days if unworn and in original condition. Custom and made-to-order pieces are final sale unless they arrive damaged or defective. See our <a href="#policy-returns">Returns policy</a>.</div></details>
         <details><summary>Are the lamps safe?</summary><div>Our lamps use low-heat LED bulbs or LED strips only. Please don't swap in incandescent bulbs, because the printed plastic can soften with heat. Keep LED pieces dry and unplug them when you're not around.</div></details>
         <details><summary>How do I care for crochet pieces?</summary><div>Hand wash in cool water, press out water gently (don't wring), and lay flat to dry. UV-reactive and neon yarns stay brightest out of long direct sunlight.</div></details>
+        <details><summary>How do I care for tie-dye?</summary><div>Wash it by itself in cold water for the first few washes, because a little extra dye can rinse out. After that, wash cold with like colors and tumble dry low or hang to dry. Skip bleach and keep it out of long direct sunlight so the colors stay bright.</div></details>
         <details><summary>Do you make DJ or artist logo pieces?</summary><div>Not yet. We only want to make logo pieces with the artist's permission, and we're working on that now. Join the Mothership at the bottom of any page to hear when they launch.</div></details>
       </div>
       <div class="faq-cta"><a class="btn btn-glow" href="#custom">Request a custom order</a><span>or browse <a href="#shop">ready-to-ship pieces</a></span></div>
@@ -557,9 +595,9 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
         <h4>Quotes</h4><p>Prices shown on this site are starting points. Every custom piece gets a written quote, valid for 14 days.</p>
         <h4>Deposit and payment</h4><ul><li>A 50% deposit is due to reserve your spot in the queue.</li><li>The deposit becomes non-refundable once materials are purchased or work begins.</li><li>The remaining balance is due when your piece is finished, before it ships.</li><li>If we can't take on or finish your order for a reason on our side, we refund your deposit in full.</li></ul>
         <h4>Mockups and revisions</h4><p>We send a mockup (a color layout, sketch or 3D render) before production. Two rounds of revisions are included. Extra rounds are billed at a flat fee we'll tell you up front. Once you approve the mockup and production starts, the design can't be changed.</p>
-        <h4>Turnaround</h4><p>Custom crochet typically takes 2–4 weeks and custom 3D or LED pieces 1–3 weeks, counted from deposit and mockup approval. These are estimates, not guarantees. Shipping time is separate. Rush service adds 35% and is accepted only when our schedule allows.</p>
+        <h4>Turnaround</h4><p>Custom crochet typically takes 2–4 weeks and custom tie-dye, 3D or LED pieces 1–3 weeks, counted from deposit and mockup approval. These are estimates, not guarantees. Shipping time is separate. Rush service adds 35% and is accepted only when our schedule allows.</p>
         <h4>Sizing and returns</h4><p>Custom and made-to-order items are final sale. Please check your size against our size chart. We will repair or remake anything that arrives damaged or has a defect in our workmanship, if you contact us within 7 days of delivery with photos.</p>
-        <h4>Handmade variation</h4><p>Colors look different on every screen, yarn dye lots vary, and 3D prints show fine layer lines. UV-reactive and glow effects depend on the light source. These are part of handmade work and aren't defects.</p>
+        <h4>Handmade variation</h4><p>Colors look different on every screen, yarn dye lots vary, every tie-dye pattern comes out one of a kind, and 3D prints show fine layer lines. UV-reactive and glow effects depend on the light source. These are part of handmade work and aren't defects.</p>
         <h4>Your artwork and ideas</h4><p>By sending reference images, you confirm you have the right to use them. We may decline any request, including ones that use trademarked logos or characters without permission. We keep the rights to our design files and may share photos of finished work unless you ask us not to.</p>
         <h4>Abandoned orders</h4><p>If we don't hear from you for 30 days after sending a mockup or a finished-piece notice, the order is cancelled and the deposit is kept to cover materials and time.</p>
       </div></details>
@@ -658,14 +696,33 @@ const PRODUCTS = [
     spec:"10 in tall · 0.2 mm layers · ~14 hr print · warm LED", etsy:"", shopify:"" },
   { name:"Constellation LED Wall Art", cat:"light", art:"wall", from:110, badge:"Color-changing",
     desc:"Your favorite constellation in color-changing LEDs. Remote included for slow fades and strobes.",
-    spec:"16 × 12 in · RGB LED · remote & wall mount", etsy:"", shopify:"" }
+    spec:"16 × 12 in · RGB LED · remote & wall mount", etsy:"", shopify:"" },
+  { name:"Cosmic Spiral Tie-Dye Tee", home:true, cat:"tie", art:"tee", from:30, badge:"One of a kind",
+    desc:"A hand-dyed spiral tee in pink, lavender and teal. No two swirls ever come out the same.",
+    spec:"XS–3XL+ · hand-dyed · crop or full length", etsy:"", shopify:"" },
+  { name:"Nebula Flowy Pants", cat:"tie", art:"pants", from:55, badge:"Festival fave",
+    desc:"Wide-leg flowy pants dyed like a nebula. Built for dancing from the first set to sunrise.",
+    spec:"XS–3XL+ · elastic waist · hand-dyed", etsy:"", shopify:"" },
+  { name:"Aurora Festival Pashmina", cat:"tie", art:"pash", from:35, badge:"Rave essential",
+    desc:"A soft dyed pash for chilly nights, dusty days and waving in the air when the drop hits.",
+    spec:"One size · fringed ends · hand-dyed", etsy:"", shopify:"" },
+  { name:"Supernova Tie-Dye Hoodie", cat:"tie", art:"hoodie", from:65, badge:"Cozy",
+    desc:"A heavyweight hoodie in a supernova burst. Your campground layer for the cold hours.",
+    spec:"XS–3XL+ · hand-dyed · front pocket", etsy:"", shopify:"" },
+  { name:"Galaxy Tie-Dye Tapestry", cat:"tie", art:"tapestry", from:70, badge:"Home base",
+    desc:"A big hand-dyed wall tapestry that turns any room or campsite into your own galaxy.",
+    spec:"Wall-hanging size · hand-dyed", etsy:"", shopify:"" },
+  { name:"Stardust Hand-Dyed Yarn", cat:"tie", art:"yarn", from:30, badge:"For makers",
+    desc:"Yarn we dye by hand in StarWoven colorways, the same yarn that goes into our specialty pieces.",
+    spec:"Sold by the skein · hand-dyed colorways", etsy:"", shopify:"" }
 ];
-const CATS = { all:"All", wear:"Crochet wear", hats:"Hats & bags", light:"Lamps & LED" };
+const CATS = { all:"All", wear:"Crochet wear", hats:"Hats & bags", tie:"Tie-dye", light:"Lamps & LED" };
 
 /* Custom form pricing data (edit to match your real prices) */
 const TYPES = [
   { id:"wear",   label:"Crochet wear",          note:"Tops, sets, skirts, shrugs", min:85, max:250, time:"2–4 weeks", weeks:[2,4], sizes:["XS","S","M","L","XL","2XL","3XL+"] },
   { id:"hats",   label:"Crochet hats & bags",   note:"Bucket hats, fuzzy hats, bags", min:40, max:120, time:"2–4 weeks", weeks:[2,4], sizes:["S/M","L/XL","Bag (no size)"] },
+  { id:"tie",    label:"Tie-dye",               note:"Festival wear, tees, hoodies, tapestries, yarn", min:30, max:90, time:"1–3 weeks", weeks:[1,3], sizes:["XS","S","M","L","XL","2XL","3XL+","No size (decor or yarn)"] },
   { id:"light",  label:"3D lamps & LED",        note:"Lamps, LED wall art, light-up decor", min:60, max:300, time:"1–3 weeks", weeks:[1,3] },
   { id:"access", label:"Buttons & accessories", note:"Clothing buttons, charms, totem toppers", min:8, max:60, time:"1–3 weeks", weeks:[1,3] },
   { id:"wild",   label:"Something wild",        note:"Describe it, we'll figure it out", min:0, max:0, time:"Quoted per project", weeks:[2,4] }
@@ -684,6 +741,12 @@ const ART = {
   hat:`<svg viewBox="0 0 200 160" aria-hidden="true"><line x1="84" y1="58" x2="70" y2="22" stroke="var(--ink)" stroke-opacity=".5" stroke-width="3"/><line x1="116" y1="58" x2="130" y2="22" stroke="var(--ink)" stroke-opacity=".5" stroke-width="3"/><circle cx="70" cy="20" r="8" fill="#B6F2A0"/><circle cx="130" cy="20" r="8" fill="#B6F2A0"/><ellipse cx="100" cy="112" rx="78" ry="20" fill="var(--teal)"/><path d="M58 110 C58 60 142 60 142 110 Z" fill="var(--lav)" stroke="var(--pink)" stroke-width="5" stroke-dasharray="2 5" stroke-linecap="round"/></svg>`,
   bag:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M62 60 C62 6 138 6 138 60" fill="none" stroke="var(--pink)" stroke-width="6" stroke-dasharray="6 4"/><rect x="48" y="56" width="104" height="80" rx="16" fill="url(#stitch)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2"/><g fill="var(--moon)" stroke="var(--ink)" stroke-opacity=".3"><circle cx="70" cy="96" r="9"/><circle cx="90" cy="96" r="9"/><circle cx="110" cy="96" r="9"/><circle cx="130" cy="96" r="9"/></g><path d="M70 87 A9 9 0 0 0 70 105 A5 9 0 0 1 70 87" fill="var(--lav)"/><path d="M90 87 A9 9 0 0 0 90 105 Z" fill="var(--lav)"/><path d="M130 87 A9 9 0 0 1 130 105 A5 9 0 0 0 130 87" fill="var(--lav)"/></svg>`,
   ufo:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M78 82 L122 82 L150 152 L50 152 Z" fill="url(#beam)"/><path d="M68 66 A32 28 0 0 1 132 66 Z" fill="var(--lav)"/><ellipse cx="100" cy="74" rx="66" ry="16" fill="var(--pink)"/><g fill="var(--teal)"><circle cx="58" cy="76" r="4"/><circle cx="80" cy="82" r="4"/><circle cx="100" cy="84" r="4"/><circle cx="120" cy="82" r="4"/><circle cx="142" cy="76" r="4"/></g></svg>`,
+  tee:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M74 22 L88 22 C92 32 108 32 112 22 L126 22 L160 44 L146 66 L134 58 L134 140 L66 140 L66 58 L54 66 L40 44 Z" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  hoodie:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M78 26 C78 6 122 6 122 26 L150 40 L166 120 L146 124 L136 74 L136 146 L64 146 L64 74 L54 124 L34 120 L50 40 Z" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2" stroke-linejoin="round"/><path d="M84 28 C84 44 116 44 116 28" fill="none" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2"/><rect x="80" y="104" width="40" height="22" rx="6" fill="none" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2"/></svg>`,
+  pants:`<svg viewBox="0 0 200 160" aria-hidden="true"><rect x="66" y="14" width="68" height="12" rx="4" fill="var(--lav)"/><path d="M66 24 L134 24 L158 148 L108 148 L100 70 L92 148 L42 148 Z" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  pash:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M30 40 C70 20 130 60 170 40 L170 112 C130 132 70 92 30 112 Z" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2"/><g stroke="var(--lav)" stroke-width="2.5" stroke-linecap="round">${Array.from({length:8},(_,i)=>`<line x1="${170}" y1="${44+i*9.5}" x2="${182}" y2="${46+i*9.5}"/><line x1="${30}" y1="${44+i*9.5}" x2="${18}" y2="${46+i*9.5}"/>`).join("")}</g></svg>`,
+  tapestry:`<svg viewBox="0 0 200 160" aria-hidden="true"><rect x="36" y="14" width="128" height="6" rx="3" fill="var(--ink)" opacity=".35"/><rect x="40" y="18" width="120" height="124" rx="4" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2"/></svg>`,
+  yarn:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M40 80 C40 50 80 44 100 44 C120 44 160 50 160 80 C160 110 120 116 100 116 C80 116 40 110 40 80 Z" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2"/><g fill="none" stroke="var(--ink)" stroke-opacity=".22" stroke-width="2">${Array.from({length:7},(_,i)=>`<path d="M${52+i*16} 50 C${46+i*16} 70 ${46+i*16} 92 ${52+i*16} 110"/>`).join("")}</g><rect x="88" y="42" width="24" height="76" rx="4" fill="var(--moon)" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2"/></svg>`,
   wall:`<svg viewBox="0 0 200 160" aria-hidden="true"><rect x="22" y="16" width="156" height="128" rx="10" fill="#211A3D" stroke="var(--lav)" stroke-width="3"/><g stroke="var(--teal)" stroke-width="2" stroke-dasharray="4 4" fill="none"><polyline points="50,110 76,84 104,92 128,58 156,44"/><polyline points="104,92 116,124"/></g><g fill="var(--moon)"><circle cx="50" cy="110" r="4.5"/><circle cx="76" cy="84" r="3.5"/><circle cx="104" cy="92" r="5"/><circle cx="128" cy="58" r="4"/><circle cx="156" cy="44" r="5.5"/><circle cx="116" cy="124" r="3.5"/></g><g fill="var(--pink)" opacity=".7"><circle cx="40" cy="36" r="1.5"/><circle cx="90" cy="30" r="1.5"/><circle cx="160" cy="120" r="1.5"/><circle cx="62" cy="54" r="1.2"/></g></svg>`
 };
 
@@ -734,7 +797,7 @@ $("#filters").addEventListener("click", e => {
 });
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-custom]"); if(!a) return;
-  const map = { wear:"wear", hats:"hats", light:"light" };
+  const map = { wear:"wear", hats:"hats", tie:"tie", light:"light" };
   const r = document.querySelector(`input[name="item-type"][value="${map[a.dataset.custom]}"]`);
   if (r){ r.checked = true; onTypeChange(); }
 });
@@ -744,6 +807,19 @@ $("#socials").innerHTML = CONFIG.socials.map(s => s.url
   ? `<a class="btn btn-ghost btn-sm" href="${esc(s.url)}" target="_blank" rel="noopener">${s.name}</a>`
   : `<span class="btn btn-ghost btn-sm" aria-disabled="true" title="Coming soon">${s.name}</span>`).join("");
 $("#foot-email").textContent = CONFIG.email;
+
+/* ---------- Light / dark switch ---------- */
+(function(){
+  const btn = $("#theme-btn"), root = document.documentElement;
+  const label = () => { const next = root.dataset.theme === "dark" ? "light" : "dark";
+    btn.setAttribute("aria-label", `Switch to ${next} mode`); btn.title = `Switch to ${next} mode`; };
+  label();
+  btn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("sw-theme", root.dataset.theme); } catch(e){}
+    label();
+  });
+})();
 
 /* ---------- Build-your-own teaser ---------- */
 const BUILD_COLORS = ["#C3AEFF","#F6A9D6","#9FE6E2","#FFCDB2","#FFF4C9","#B6F2A0","#7fb3ff","#2b2250"];
@@ -844,7 +920,8 @@ form.addEventListener("change", e => {
 });
 $("#deadline").addEventListener("input", updateEstimate);
 
-const isLive = /(^|\.)starwovendesigns\.com$|netlify\.app$/.test(location.hostname);
+// On /preview the forms stay in preview mode, so test submissions never reach the inbox.
+const isLive = /(^|\.)starwovendesigns\.com$|netlify\.app$/.test(location.hostname) && !location.pathname.startsWith("/preview");
 async function send(f){
   if (!isLive) return true; // preview: no server to receive it
   const res = await fetch("/", { method:"POST", body:new FormData(f) });
