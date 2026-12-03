@@ -844,7 +844,8 @@ form.addEventListener("change", e => {
 });
 $("#deadline").addEventListener("input", updateEstimate);
 
-const isLive = /(^|\.)starwovendesigns\.com$|netlify\.app$/.test(location.hostname);
+// On /preview the forms stay in preview mode, so test submissions never reach the inbox.
+const isLive = /(^|\.)starwovendesigns\.com$|netlify\.app$/.test(location.hostname) && !location.pathname.startsWith("/preview");
 async function send(f){
   if (!isLive) return true; // preview: no server to receive it
   const res = await fetch("/", { method:"POST", body:new FormData(f) });
