@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StarWoven Designs</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="StarWoven Designs: handmade wearable art, decor and things that glow, made for the rave fam. Shop ready-to-ship on Etsy and Shopify or request a custom piece.">
+<meta name="description" content="StarWoven Designs: handmade crochet, tie-dye, wearable art, decor and things that glow, made for the rave fam. Shop ready-to-ship on Etsy and Shopify or request a custom piece.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -116,6 +116,8 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.grid{grid-template-columns:minmax(0,1fr)}}
+/* Home favorites: one per line (crochet, hats, tie-dye, lamps), four across on wide screens */
+@media (min-width:981px){#grid-home{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}}
 .card{display:flex;flex-direction:column;background:var(--surface-solid);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:0}
 .card-art{aspect-ratio:5/4;max-width:100%;display:grid;place-items:center;position:relative;background:
   radial-gradient(80% 80% at 20% 10%,color-mix(in srgb,var(--pink) 55%,transparent),transparent 70%),
@@ -260,6 +262,12 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
       <rect width="10" height="8" fill="var(--teal)"/>
       <path d="M0 8 L5 1 L10 8" fill="none" stroke="var(--lav)" stroke-width="2"/>
     </pattern>
+    <radialGradient id="tiedye" cx=".42" cy=".38" r=".22" spreadMethod="repeat">
+      <stop offset="0" stop-color="var(--pink)"/>
+      <stop offset=".33" stop-color="var(--lav)"/>
+      <stop offset=".66" stop-color="var(--teal)"/>
+      <stop offset="1" stop-color="var(--pink)"/>
+    </radialGradient>
     <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="var(--teal)" stop-opacity=".9"/>
       <stop offset="1" stop-color="var(--teal)" stop-opacity="0"/>
@@ -393,7 +401,7 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
         <li><b>Quote</b><span>Exact price within 2 business days.</span></li>
         <li><b>Deposit</b><span>50% to reserve your spot and materials.</span></li>
         <li><b>Mockup</b><span>Colors or a 3D render, 2 revision rounds included.</span></li>
-        <li><b>We make it</b><span>Crochet 2–4 wks · 3D 1–3 wks.</span></li>
+        <li><b>We make it</b><span>Crochet 2–4 wks · 3D &amp; tie-dye 1–3 wks.</span></li>
         <li><b>Ship</b><span>Pay the balance, it ships with tracking.</span></li>
       </ol>
 
@@ -508,7 +516,7 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
         <p>We make things for the people who hug strangers at sunrise sets. Welcome aboard.</p>
         <div class="facts">
           <div class="fact"><b>2–4 wks</b><span>Custom crochet turnaround</span></div>
-          <div class="fact"><b>1–3 wks</b><span>Custom lamps &amp; LED</span></div>
+          <div class="fact"><b>1–3 wks</b><span>Custom tie-dye, lamps &amp; LED</span></div>
           <div class="fact"><b>Free US shipping</b><span>On orders $75+</span></div>
           <div class="fact"><b>1–3 days</b><span>Ready-to-ship processing</span></div>
         </div>
@@ -527,15 +535,16 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
         <p class="lede">Turnaround, payments, sizing, shipping and care. Still stuck? Email us and a real human answers.</p>
       </div>
       <div class="faq">
-        <details><summary>How long does a custom order take?</summary><div>Custom crochet takes 2–4 weeks and custom lamps or LED pieces take 1–3 weeks. The clock starts once your deposit is paid and you've approved the mockup, not when you send the request. Festival season (spring and summer) runs toward the longer end.</div></details>
+        <details><summary>How long does a custom order take?</summary><div>Custom crochet takes 2–4 weeks, and custom tie-dye, lamps and LED pieces take 1–3 weeks. The clock starts once your deposit is paid and you've approved the mockup, not when you send the request. Festival season (spring and summer) runs toward the longer end.</div></details>
         <details><summary>Can I get it faster for an event?</summary><div>Often, yes. Rush orders add 35% and depend on what's already in the queue. Tell us your event date in the form and we'll say honestly whether we can make it. We recommend ordering at least 4 weeks before your event.</div></details>
         <details><summary>How do payment and the deposit work?</summary><div>Once you approve your quote, you pay a 50% deposit to reserve your spot and buy materials. The balance is due when your piece is finished, before it ships. The deposit becomes non-refundable once materials are bought or work begins.</div></details>
         <details><summary>Can I make changes after I order?</summary><div>Your quote includes 2 rounds of changes to the mockup (colors, layout or the 3D render). After you approve the mockup and we start making it, the design is locked. Extra revision rounds are available for a small fee.</div></details>
-        <details><summary>What sizes do you make?</summary><div>Crochet wear comes in XS through 3XL+, and hats in S/M or L/XL. Crochet stretches, so if you're between sizes, size down for a snug fit or up for a relaxed one. Custom pieces are final sale, so double-check your size before you order.</div></details>
+        <details><summary>What sizes do you make?</summary><div>Crochet and tie-dye wear come in XS through 3XL+, and hats in S/M or L/XL. Crochet stretches, so if you're between sizes, size down for a snug fit or up for a relaxed one. Custom pieces are final sale, so double-check your size before you order.</div></details>
         <details><summary>Where do you ship?</summary><div>We ship anywhere in the US with USPS Ground Advantage and tracking. Ready-to-ship items leave the studio in 1–3 business days. Shipping is free on orders of $75 or more. We don't ship internationally yet.</div></details>
         <details><summary>Can I return something?</summary><div>Ready-to-ship items can be returned within 14 days if unworn and in original condition. Custom and made-to-order pieces are final sale unless they arrive damaged or defective. See our <a href="#policy-returns">Returns policy</a>.</div></details>
         <details><summary>Are the lamps safe?</summary><div>Our lamps use low-heat LED bulbs or LED strips only. Please don't swap in incandescent bulbs, because the printed plastic can soften with heat. Keep LED pieces dry and unplug them when you're not around.</div></details>
         <details><summary>How do I care for crochet pieces?</summary><div>Hand wash in cool water, press out water gently (don't wring), and lay flat to dry. UV-reactive and neon yarns stay brightest out of long direct sunlight.</div></details>
+        <details><summary>How do I care for tie-dye?</summary><div>Wash it by itself in cold water for the first few washes, because a little extra dye can rinse out. After that, wash cold with like colors and tumble dry low or hang to dry. Skip bleach and keep it out of long direct sunlight so the colors stay bright.</div></details>
         <details><summary>Do you make DJ or artist logo pieces?</summary><div>Not yet. We only want to make logo pieces with the artist's permission, and we're working on that now. Join the Mothership at the bottom of any page to hear when they launch.</div></details>
       </div>
       <div class="faq-cta"><a class="btn btn-glow" href="#custom">Request a custom order</a><span>or browse <a href="#shop">ready-to-ship pieces</a></span></div>
@@ -557,9 +566,9 @@ footer{border-top:1px solid var(--line);padding-block:2.5rem 3rem}
         <h4>Quotes</h4><p>Prices shown on this site are starting points. Every custom piece gets a written quote, valid for 14 days.</p>
         <h4>Deposit and payment</h4><ul><li>A 50% deposit is due to reserve your spot in the queue.</li><li>The deposit becomes non-refundable once materials are purchased or work begins.</li><li>The remaining balance is due when your piece is finished, before it ships.</li><li>If we can't take on or finish your order for a reason on our side, we refund your deposit in full.</li></ul>
         <h4>Mockups and revisions</h4><p>We send a mockup (a color layout, sketch or 3D render) before production. Two rounds of revisions are included. Extra rounds are billed at a flat fee we'll tell you up front. Once you approve the mockup and production starts, the design can't be changed.</p>
-        <h4>Turnaround</h4><p>Custom crochet typically takes 2–4 weeks and custom 3D or LED pieces 1–3 weeks, counted from deposit and mockup approval. These are estimates, not guarantees. Shipping time is separate. Rush service adds 35% and is accepted only when our schedule allows.</p>
+        <h4>Turnaround</h4><p>Custom crochet typically takes 2–4 weeks and custom tie-dye, 3D or LED pieces 1–3 weeks, counted from deposit and mockup approval. These are estimates, not guarantees. Shipping time is separate. Rush service adds 35% and is accepted only when our schedule allows.</p>
         <h4>Sizing and returns</h4><p>Custom and made-to-order items are final sale. Please check your size against our size chart. We will repair or remake anything that arrives damaged or has a defect in our workmanship, if you contact us within 7 days of delivery with photos.</p>
-        <h4>Handmade variation</h4><p>Colors look different on every screen, yarn dye lots vary, and 3D prints show fine layer lines. UV-reactive and glow effects depend on the light source. These are part of handmade work and aren't defects.</p>
+        <h4>Handmade variation</h4><p>Colors look different on every screen, yarn dye lots vary, every tie-dye pattern comes out one of a kind, and 3D prints show fine layer lines. UV-reactive and glow effects depend on the light source. These are part of handmade work and aren't defects.</p>
         <h4>Your artwork and ideas</h4><p>By sending reference images, you confirm you have the right to use them. We may decline any request, including ones that use trademarked logos or characters without permission. We keep the rights to our design files and may share photos of finished work unless you ask us not to.</p>
         <h4>Abandoned orders</h4><p>If we don't hear from you for 30 days after sending a mockup or a finished-piece notice, the order is cancelled and the deposit is kept to cover materials and time.</p>
       </div></details>
@@ -658,14 +667,33 @@ const PRODUCTS = [
     spec:"10 in tall · 0.2 mm layers · ~14 hr print · warm LED", etsy:"", shopify:"" },
   { name:"Constellation LED Wall Art", cat:"light", art:"wall", from:110, badge:"Color-changing",
     desc:"Your favorite constellation in color-changing LEDs. Remote included for slow fades and strobes.",
-    spec:"16 × 12 in · RGB LED · remote & wall mount", etsy:"", shopify:"" }
+    spec:"16 × 12 in · RGB LED · remote & wall mount", etsy:"", shopify:"" },
+  { name:"Cosmic Spiral Tie-Dye Tee", home:true, cat:"tie", art:"tee", from:30, badge:"One of a kind",
+    desc:"A hand-dyed spiral tee in pink, lavender and teal. No two swirls ever come out the same.",
+    spec:"XS–3XL+ · hand-dyed · crop or full length", etsy:"", shopify:"" },
+  { name:"Nebula Flowy Pants", cat:"tie", art:"pants", from:55, badge:"Festival fave",
+    desc:"Wide-leg flowy pants dyed like a nebula. Built for dancing from the first set to sunrise.",
+    spec:"XS–3XL+ · elastic waist · hand-dyed", etsy:"", shopify:"" },
+  { name:"Aurora Festival Pashmina", cat:"tie", art:"pash", from:35, badge:"Rave essential",
+    desc:"A soft dyed pash for chilly nights, dusty days and waving in the air when the drop hits.",
+    spec:"One size · fringed ends · hand-dyed", etsy:"", shopify:"" },
+  { name:"Supernova Tie-Dye Hoodie", cat:"tie", art:"hoodie", from:65, badge:"Cozy",
+    desc:"A heavyweight hoodie in a supernova burst. Your campground layer for the cold hours.",
+    spec:"XS–3XL+ · hand-dyed · front pocket", etsy:"", shopify:"" },
+  { name:"Galaxy Tie-Dye Tapestry", cat:"tie", art:"tapestry", from:70, badge:"Home base",
+    desc:"A big hand-dyed wall tapestry that turns any room or campsite into your own galaxy.",
+    spec:"Wall-hanging size · hand-dyed", etsy:"", shopify:"" },
+  { name:"Stardust Hand-Dyed Yarn", cat:"tie", art:"yarn", from:30, badge:"For makers",
+    desc:"Yarn we dye by hand in StarWoven colorways, the same yarn that goes into our specialty pieces.",
+    spec:"Sold by the skein · hand-dyed colorways", etsy:"", shopify:"" }
 ];
-const CATS = { all:"All", wear:"Crochet wear", hats:"Hats & bags", light:"Lamps & LED" };
+const CATS = { all:"All", wear:"Crochet wear", hats:"Hats & bags", tie:"Tie-dye", light:"Lamps & LED" };
 
 /* Custom form pricing data (edit to match your real prices) */
 const TYPES = [
   { id:"wear",   label:"Crochet wear",          note:"Tops, sets, skirts, shrugs", min:85, max:250, time:"2–4 weeks", weeks:[2,4], sizes:["XS","S","M","L","XL","2XL","3XL+"] },
   { id:"hats",   label:"Crochet hats & bags",   note:"Bucket hats, fuzzy hats, bags", min:40, max:120, time:"2–4 weeks", weeks:[2,4], sizes:["S/M","L/XL","Bag (no size)"] },
+  { id:"tie",    label:"Tie-dye",               note:"Festival wear, tees, hoodies, tapestries, yarn", min:30, max:90, time:"1–3 weeks", weeks:[1,3], sizes:["XS","S","M","L","XL","2XL","3XL+","No size (decor or yarn)"] },
   { id:"light",  label:"3D lamps & LED",        note:"Lamps, LED wall art, light-up decor", min:60, max:300, time:"1–3 weeks", weeks:[1,3] },
   { id:"access", label:"Buttons & accessories", note:"Clothing buttons, charms, totem toppers", min:8, max:60, time:"1–3 weeks", weeks:[1,3] },
   { id:"wild",   label:"Something wild",        note:"Describe it, we'll figure it out", min:0, max:0, time:"Quoted per project", weeks:[2,4] }
@@ -684,6 +712,12 @@ const ART = {
   hat:`<svg viewBox="0 0 200 160" aria-hidden="true"><line x1="84" y1="58" x2="70" y2="22" stroke="var(--ink)" stroke-opacity=".5" stroke-width="3"/><line x1="116" y1="58" x2="130" y2="22" stroke="var(--ink)" stroke-opacity=".5" stroke-width="3"/><circle cx="70" cy="20" r="8" fill="#B6F2A0"/><circle cx="130" cy="20" r="8" fill="#B6F2A0"/><ellipse cx="100" cy="112" rx="78" ry="20" fill="var(--teal)"/><path d="M58 110 C58 60 142 60 142 110 Z" fill="var(--lav)" stroke="var(--pink)" stroke-width="5" stroke-dasharray="2 5" stroke-linecap="round"/></svg>`,
   bag:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M62 60 C62 6 138 6 138 60" fill="none" stroke="var(--pink)" stroke-width="6" stroke-dasharray="6 4"/><rect x="48" y="56" width="104" height="80" rx="16" fill="url(#stitch)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2"/><g fill="var(--moon)" stroke="var(--ink)" stroke-opacity=".3"><circle cx="70" cy="96" r="9"/><circle cx="90" cy="96" r="9"/><circle cx="110" cy="96" r="9"/><circle cx="130" cy="96" r="9"/></g><path d="M70 87 A9 9 0 0 0 70 105 A5 9 0 0 1 70 87" fill="var(--lav)"/><path d="M90 87 A9 9 0 0 0 90 105 Z" fill="var(--lav)"/><path d="M130 87 A9 9 0 0 1 130 105 A5 9 0 0 0 130 87" fill="var(--lav)"/></svg>`,
   ufo:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M78 82 L122 82 L150 152 L50 152 Z" fill="url(#beam)"/><path d="M68 66 A32 28 0 0 1 132 66 Z" fill="var(--lav)"/><ellipse cx="100" cy="74" rx="66" ry="16" fill="var(--pink)"/><g fill="var(--teal)"><circle cx="58" cy="76" r="4"/><circle cx="80" cy="82" r="4"/><circle cx="100" cy="84" r="4"/><circle cx="120" cy="82" r="4"/><circle cx="142" cy="76" r="4"/></g></svg>`,
+  tee:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M74 22 L88 22 C92 32 108 32 112 22 L126 22 L160 44 L146 66 L134 58 L134 140 L66 140 L66 58 L54 66 L40 44 Z" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  hoodie:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M78 26 C78 6 122 6 122 26 L150 40 L166 120 L146 124 L136 74 L136 146 L64 146 L64 74 L54 124 L34 120 L50 40 Z" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2" stroke-linejoin="round"/><path d="M84 28 C84 44 116 44 116 28" fill="none" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2"/><rect x="80" y="104" width="40" height="22" rx="6" fill="none" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2"/></svg>`,
+  pants:`<svg viewBox="0 0 200 160" aria-hidden="true"><rect x="66" y="14" width="68" height="12" rx="4" fill="var(--lav)"/><path d="M66 24 L134 24 L158 148 L108 148 L100 70 L92 148 L42 148 Z" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  pash:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M30 40 C70 20 130 60 170 40 L170 112 C130 132 70 92 30 112 Z" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2"/><g stroke="var(--lav)" stroke-width="2.5" stroke-linecap="round">${Array.from({length:8},(_,i)=>`<line x1="${170}" y1="${44+i*9.5}" x2="${182}" y2="${46+i*9.5}"/><line x1="${30}" y1="${44+i*9.5}" x2="${18}" y2="${46+i*9.5}"/>`).join("")}</g></svg>`,
+  tapestry:`<svg viewBox="0 0 200 160" aria-hidden="true"><rect x="36" y="14" width="128" height="6" rx="3" fill="var(--ink)" opacity=".35"/><rect x="40" y="18" width="120" height="124" rx="4" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2"/></svg>`,
+  yarn:`<svg viewBox="0 0 200 160" aria-hidden="true"><path d="M40 80 C40 50 80 44 100 44 C120 44 160 50 160 80 C160 110 120 116 100 116 C80 116 40 110 40 80 Z" fill="url(#tiedye)" stroke="var(--ink)" stroke-opacity=".25" stroke-width="2"/><g fill="none" stroke="var(--ink)" stroke-opacity=".22" stroke-width="2">${Array.from({length:7},(_,i)=>`<path d="M${52+i*16} 50 C${46+i*16} 70 ${46+i*16} 92 ${52+i*16} 110"/>`).join("")}</g><rect x="88" y="42" width="24" height="76" rx="4" fill="var(--moon)" stroke="var(--ink)" stroke-opacity=".3" stroke-width="2"/></svg>`,
   wall:`<svg viewBox="0 0 200 160" aria-hidden="true"><rect x="22" y="16" width="156" height="128" rx="10" fill="#211A3D" stroke="var(--lav)" stroke-width="3"/><g stroke="var(--teal)" stroke-width="2" stroke-dasharray="4 4" fill="none"><polyline points="50,110 76,84 104,92 128,58 156,44"/><polyline points="104,92 116,124"/></g><g fill="var(--moon)"><circle cx="50" cy="110" r="4.5"/><circle cx="76" cy="84" r="3.5"/><circle cx="104" cy="92" r="5"/><circle cx="128" cy="58" r="4"/><circle cx="156" cy="44" r="5.5"/><circle cx="116" cy="124" r="3.5"/></g><g fill="var(--pink)" opacity=".7"><circle cx="40" cy="36" r="1.5"/><circle cx="90" cy="30" r="1.5"/><circle cx="160" cy="120" r="1.5"/><circle cx="62" cy="54" r="1.2"/></g></svg>`
 };
 
@@ -734,7 +768,7 @@ $("#filters").addEventListener("click", e => {
 });
 document.addEventListener("click", e => {
   const a = e.target.closest("[data-custom]"); if(!a) return;
-  const map = { wear:"wear", hats:"hats", light:"light" };
+  const map = { wear:"wear", hats:"hats", tie:"tie", light:"light" };
   const r = document.querySelector(`input[name="item-type"][value="${map[a.dataset.custom]}"]`);
   if (r){ r.checked = true; onTypeChange(); }
 });
