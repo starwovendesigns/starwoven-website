@@ -1,4 +1,6 @@
 # Netlify settings. While the full site is being finished, starwovendesigns.com shows the
-# coming-soon page. To launch the full Brand Hub, change "coming-soon" to "site" below.
+# coming-soon page, and the full site is viewable (unlisted, not indexed) at /preview.
+# To launch the full Brand Hub: change publish to "site" and remove the build command.
 [build]
   publish = "coming-soon"
+  command = "sh scripts/build-preview.sh"
